@@ -581,7 +581,9 @@ textarea{min-height:92px;resize:vertical}
     } else if (n === 2){
       if (!vals("tema").length) m.push({t:"elegir al menos un tema", el:$("tema-0"), box:$("temas")});
     } else {
-      if (txt("nombre").split(/\s+/).filter(Boolean).length < 2) m.push({t:"tu nombre y apellido", el:$("nombre")});
+      var np = txt("nombre").split(/\s+/).filter(Boolean).length;
+      if (np === 0) m.push({t:"tu nombre y apellido", el:$("nombre")});
+      else if (np === 1) m.push({t:"tu apellido (escríbelo junto a tu nombre)", el:$("nombre")});
       if (!txt("org")) m.push({t:"tu organización", el:$("org")});
       if (!txt("pais")) m.push({t:"tu país", el:$("pais")});
       if (txt("cel").replace(/[^\d]/g,"").length < 6) m.push({t:"tu número de WhatsApp", el:$("cel")});
