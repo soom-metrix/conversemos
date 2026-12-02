@@ -76,6 +76,8 @@ body{margin:0;background:#f7f6fc;background:var(--bg);color:#1b1a3d;color:var(--
 .host span.role{display:block;font-size:13.5px;color:var(--band-soft);line-height:1.35;margin-top:3px}
 h1{font:800 clamp(30px,7.4vw,46px)/1.08 var(--font);letter-spacing:-.02em;margin:0 0 12px;max-width:17ch;text-wrap:balance}
 h1 em{font-style:normal;color:var(--aqua)}
+h1 br.d{display:none}
+@media(min-width:760px){h1{max-width:none;font-size:42px;text-wrap:nowrap}h1 br.d{display:inline}}
 .lead{font-size:17px;max-width:50ch;margin:0}
 .quick{display:inline-flex;align-items:center;gap:8px;margin:16px 0 0;font-size:14px;font-weight:600;color:var(--aqua)}
 .quick i{width:8px;height:8px;border-radius:50%;background:var(--aqua);display:block}
@@ -217,7 +219,7 @@ textarea{min-height:92px;resize:vertical}
         <span class="ev">Ponente · Learning Latam Fest 2026 · Barranquilla, Colombia</span>
       </div>
     </div>
-    <h1>Conversemos de aprendizaje con <em>un café</em></h1>
+    <h1>Conversemos de aprendizaje<br class="d"> con <em>un café</em></h1>
     <p class="lead">Un espacio para compartir entre colegas de L&amp;D: los retos que tenemos entre manos y lo que nos está funcionando en distintas organizaciones de Latinoamérica.</p>
     <p class="quick"><i aria-hidden="true"></i>3 pasos · menos de 2 minutos</p>
   </div>
