@@ -194,6 +194,8 @@ textarea{min-height:92px;resize:vertical}
 .about .redes a:hover{border-color:var(--aqua);color:var(--aqua)}
 .about .redes a.wa{background:#177a41;background:var(--wa);border-color:var(--wa);color:#fff}
 .pie{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding:18px 0 30px}
+.pie .correo{flex-basis:100%;margin:0;font-size:14px;color:var(--ink);text-align:right}
+.pie .correo a{color:var(--acc-text);font-weight:600}
 .pie b{display:block;font-size:15px;font-weight:700;color:var(--ink)}
 .pie span{display:block;font-size:13px;color:var(--soft)}
 
@@ -390,6 +392,7 @@ textarea{min-height:92px;resize:vertical}
     <footer class="pie">
       <div><b>SOOM Metrix</b><span>Experiencias de aprendizaje centradas en las personas</span></div>
       <div class="redes mx" id="redesMx" aria-label="Redes de SOOM Metrix" hidden></div>
+      <p class="correo" id="correoMsg" role="status" hidden></p>
     </footer>
   </div>
 </main>
@@ -470,6 +473,20 @@ textarea{min-height:92px;resize:vertical}
     n += icono(m, REDES.metrixCorreo ? "mailto:" + REDES.metrixCorreo + "?subject=" + encodeURIComponent("Conversemos de L&D") : "", IC.mail, "Escribir a " + REDES.metrixCorreo);
     n += icono(m, REDES.metrixWeb, IC.web, "Sitio web de SOOM Metrix");
     m.hidden = !n;
+    /* Correo: además de abrir la app de correo, copia la dirección y la muestra, por si no hay app configurada */
+    var mail = m.querySelector('a[href^="mailto:"]');
+    if (mail) mail.addEventListener("click", function(){
+      var d = REDES.metrixCorreo, msg = $("correoMsg");
+      function mostrar(copiado){
+        msg.textContent = (copiado ? "Correo copiado: " : "Escríbenos a ");
+        var a = document.createElement("a"); a.href = "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(d) + "&su=" + encodeURIComponent("Conversemos de L&D");
+        a.target = "_blank"; a.rel = "noopener"; a.textContent = d; msg.appendChild(a);
+        msg.appendChild(document.createTextNode(" (toca para abrir en Gmail)"));
+        msg.hidden = false;
+      }
+      try { navigator.clipboard.writeText(d).then(function(){ mostrar(true); }, function(){ mostrar(false); }); }
+      catch(_){ mostrar(false); }
+    });
   })();
   all(".numtxt").forEach(function(n){ n.textContent = WA_VISIBLE; });
   all(".directo").forEach(function(a){ a.href = enlace(SALUDO); });
