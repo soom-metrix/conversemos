@@ -174,22 +174,25 @@ textarea{min-height:92px;resize:vertical}
 .direct a{color:var(--acc-text);font-weight:600;text-underline-offset:3px;display:inline-block;padding:10px 4px}
 
 /* Quién invita */
-.about{display:flex;gap:22px;align-items:center;margin:36px 0 28px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}
+.about{display:flex;gap:22px;align-items:center;margin:36px 0 28px;background:#282564;background:var(--band);color:var(--band-ink);border-radius:20px;padding:22px}
 .about .ava{width:72px;height:72px;font-size:22px;align-self:flex-start}
 .retrato{flex:none;width:190px;aspect-ratio:4/5;object-fit:cover;border-radius:16px;display:block}
 .abtxt{flex:1}
-.kicker{margin:0 0 2px;font-size:13px;font-weight:600;color:var(--acc-text)}
+.about p.kicker{margin:0 0 2px;font-size:13px;font-weight:700;color:var(--aqua)}
 .about h2{font:700 22px/1.2 var(--font);margin:0 0 8px}
-.about p{margin:0 0 12px;font-size:15px;color:var(--soft);max-width:52ch}
+.about p{margin:0 0 12px;font-size:15px;color:var(--band-soft);max-width:52ch}
 .about p.small{font-size:13.5px;margin-bottom:14px}
-.facts{list-style:none;display:flex;flex-wrap:wrap;gap:8px 22px;margin:0 0 10px;padding:0;font-size:13.5px;color:var(--soft)}
-.facts b{display:block;font-size:17px;font-weight:700;color:var(--ink);line-height:1.25}
+.facts{list-style:none;display:flex;flex-wrap:wrap;gap:8px 22px;margin:0 0 10px;padding:0;font-size:13.5px;color:var(--band-soft)}
+.facts b{display:block;font-size:17px;font-weight:700;color:var(--band-ink);line-height:1.25}
 .redes{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .redes a{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--line);color:var(--acc-text);background:var(--card)}
 .redes a:hover{border-color:var(--acc)}
 .redes a:focus-visible{outline:3px solid var(--aqua);outline-offset:3px}
 .redes a.wa{background:#177a41;background:var(--wa);border-color:var(--wa);color:#fff}
 .redes svg{width:20px;height:20px}
+.about .redes a{background:transparent;border-color:rgba(255,255,255,.45);color:#fff}
+.about .redes a:hover{border-color:var(--aqua);color:var(--aqua)}
+.about .redes a.wa{background:#177a41;background:var(--wa);border-color:var(--wa);color:#fff}
 .pie{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding:18px 0 30px}
 .pie b{display:block;font-size:15px;font-weight:700;color:var(--ink)}
 .pie span{display:block;font-size:13px;color:var(--soft)}
@@ -291,7 +294,7 @@ textarea{min-height:92px;resize:vertical}
           <div class="chips" id="temas"></div>
         </fieldset>
         <div class="field" style="margin-bottom:24px">
-          <label class="lab" for="reto">¿Algún reto concreto que quieras traer? <span class="hint">Opcional</span></label>
+          <label class="lab" for="reto">¿Otro tema o un reto concreto que quieras traer? <span class="hint">Opcional</span></label>
           <textarea id="reto" placeholder="Cuéntame un poquito…"></textarea>
         </div>
         <p class="err" id="err2" role="alert" hidden></p>
@@ -311,7 +314,7 @@ textarea{min-height:92px;resize:vertical}
         </div>
         <div class="row">
           <div><label class="lab" for="cargo">Cargo <span class="hint">Opcional</span></label><input type="text" id="cargo" autocomplete="organization-title"></div>
-          <div><label class="lab" for="pais">País</label><select id="pais" autocomplete="country-name"><option value="">Elige tu país</option></select></div>
+          <div><label class="lab" for="pais">País</label><input type="text" id="pais" list="paises" autocomplete="country-name" placeholder="Escribe o elige tu país"><datalist id="paises"></datalist></div>
         </div>
         <div class="field">
           <label class="lab" for="cel">WhatsApp</label>
@@ -412,8 +415,8 @@ textarea{min-height:92px;resize:vertical}
     metrixWeb: ""
   };
   var SALUDO = "Hola Doris, vi tu publicación del Learning Latam Fest y me gustaría conversar.";
-  var temas = ["IA en L&D","Diseño de experiencias","Estrategia de L&D","Gamificación","Medición del impacto","Gestión del conocimiento"];
-  var paises = [["Colombia","+57"],["Argentina","+54"],["Bolivia","+591"],["Brasil","+55"],["Chile","+56"],["Costa Rica","+506"],["Cuba","+53"],["Ecuador","+593"],["El Salvador","+503"],["España","+34"],["Estados Unidos","+1"],["Guatemala","+502"],["Honduras","+504"],["México","+52"],["Nicaragua","+505"],["Panamá","+507"],["Paraguay","+595"],["Perú","+51"],["Puerto Rico","+1"],["República Dominicana","+1"],["Uruguay","+598"],["Venezuela","+58"],["Otro país",""]];
+  var temas = ["Diseño de experiencias","Gamificación","IA en L&D","Estrategia de L&D","Gestión del conocimiento"];
+  var paises = [["Colombia","+57"],["Argentina","+54"],["Bolivia","+591"],["Brasil","+55"],["Chile","+56"],["Costa Rica","+506"],["Cuba","+53"],["Ecuador","+593"],["El Salvador","+503"],["España","+34"],["Estados Unidos","+1"],["Guatemala","+502"],["Honduras","+504"],["México","+52"],["Nicaragua","+505"],["Panamá","+507"],["Paraguay","+595"],["Perú","+51"],["Puerto Rico","+1"],["República Dominicana","+1"],["Uruguay","+598"],["Venezuela","+58"]];
 
   var ORIGEN = "Learning Latam Fest 2026";
   try { var o = new URLSearchParams(location.search).get("o"); if (o) ORIGEN += " · " + o.replace(/[^\w áéíóúñ-]/gi,"").slice(0,30); } catch(_){}
@@ -435,14 +438,15 @@ textarea{min-height:92px;resize:vertical}
     });
   }
   pintar("temas","tema",temas);
-  paises.forEach(function(p){
-    var o = document.createElement("option"); o.value = p[0]; o.textContent = p[0]; o.setAttribute("data-cod", p[1]); $("pais").appendChild(o);
-  });
-  $("pais").addEventListener("change", function(){
-    var o = $("pais").options[$("pais").selectedIndex];
-    var c = o ? o.getAttribute("data-cod") : "";
-    if (c) $("cod").value = c;
-  });
+  paises.forEach(function(p){ var o = document.createElement("option"); o.value = p[0]; $("paises").appendChild(o); });
+  function norm(t){ return t.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim(); }
+  function codigoPais(){
+    var v = norm($("pais").value), hit = null;
+    paises.forEach(function(p){ if (norm(p[0]) === v) hit = p; });
+    if (hit){ $("cod").value = hit[1]; }
+  }
+  $("pais").addEventListener("input", codigoPais);
+  $("pais").addEventListener("change", codigoPais);
   (function(){
     var IC = {
       wa: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.4 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.3.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>',
@@ -510,7 +514,7 @@ textarea{min-height:92px;resize:vertical}
   }
   function datos(){
     return {
-      nombre: txt("nombre"), organizacion: txt("org"), cargo: txt("cargo"), pais: $("pais").value,
+      nombre: txt("nombre"), organizacion: txt("org"), cargo: txt("cargo"), pais: txt("pais"),
       whatsapp: telefono(), correo: txt("correo"),
       espacio: vals("tipo").join(", "), modalidad: vals("modo").join(", "),
       temas: vals("tema").join(", "), motivacion: "",
@@ -564,7 +568,7 @@ textarea{min-height:92px;resize:vertical}
     } else {
       if (txt("nombre").split(/\s+/).filter(Boolean).length < 2) m.push({t:"tu nombre y apellido", el:$("nombre")});
       if (!txt("org")) m.push({t:"tu organización", el:$("org")});
-      if (!$("pais").value) m.push({t:"tu país", el:$("pais")});
+      if (!txt("pais")) m.push({t:"tu país", el:$("pais")});
       if (txt("cel").replace(/[^\d]/g,"").length < 6) m.push({t:"tu número de WhatsApp", el:$("cel")});
       if (!txt("correo")) m.push({t:"tu correo corporativo", el:$("correo")});
       else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(txt("correo"))) m.push({t:"revisar el correo (parece incompleto)", el:$("correo")});
