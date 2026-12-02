@@ -307,7 +307,7 @@ textarea{min-height:92px;resize:vertical}
           <div><label class="lab" for="org">Organización</label><input type="text" id="org" autocomplete="organization"></div>
         </div>
         <div class="row">
-          <div><label class="lab" for="cargo">Cargo</label><input type="text" id="cargo" autocomplete="organization-title"></div>
+          <div><label class="lab" for="cargo">Cargo <span class="hint">Opcional</span></label><input type="text" id="cargo" autocomplete="organization-title"></div>
           <div><label class="lab" for="pais">País</label><select id="pais" autocomplete="country-name"><option value="">Elige tu país</option></select></div>
         </div>
         <div class="field">
@@ -318,7 +318,7 @@ textarea{min-height:92px;resize:vertical}
           </div>
         </div>
         <div class="field">
-          <label class="lab" for="correo">Correo corporativo <span class="hint">Opcional</span></label>
+          <label class="lab" for="correo">Correo corporativo</label>
           <input type="email" id="correo" autocomplete="email" inputmode="email" placeholder="nombre@tuorganizacion.com">
         </div>
         <label class="check" for="comunidad">
@@ -561,10 +561,10 @@ textarea{min-height:92px;resize:vertical}
     } else {
       if (txt("nombre").split(/\s+/).filter(Boolean).length < 2) m.push({t:"tu nombre y apellido", el:$("nombre")});
       if (!txt("org")) m.push({t:"tu organización", el:$("org")});
-      if (!txt("cargo")) m.push({t:"tu cargo", el:$("cargo")});
       if (!$("pais").value) m.push({t:"tu país", el:$("pais")});
       if (txt("cel").replace(/[^\d]/g,"").length < 6) m.push({t:"tu número de WhatsApp", el:$("cel")});
-      if (txt("correo") && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(txt("correo"))) m.push({t:"revisar el correo (parece incompleto)", el:$("correo")});
+      if (!txt("correo")) m.push({t:"tu correo corporativo", el:$("correo")});
+      else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(txt("correo"))) m.push({t:"revisar el correo (parece incompleto)", el:$("correo")});
     }
     return m;
   }
