@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#282564">
+<meta name="description" content="Conversemos de aprendizaje con un café. Elige una conversación individual o una mesa pequeña con Doris Delgado, líder de SOOM Metrix.">
+<meta property="og:title" content="Conversemos de aprendizaje con un café">
+<meta property="og:description" content="Un espacio para compartir entre colegas de L&amp;D, de forma individual o en una mesa pequeña. Tres pasos, menos de 2 minutos.">
+<meta property="og:type" content="website">
+<title>Conversemos de L&amp;D</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Marca Metrix (Manual de marca): azul #282564, violeta #6A2AAD, celeste #00CCFF, Montserrat.
+   Layout: banda azul con la anfitriona y la promesa; un panel de tres pasos que se monta sobre la banda;
+   debajo, quién invita. Una decisión por pantalla, datos personales al final. */
+:root{
+  color-scheme:light;
+  --bg:#f7f6fc; --card:#ffffff; --ink:#1b1a3d; --soft:#565478; --line:#d9d6ec;
+  --band:#282564; --band-ink:#ffffff; --band-soft:#d6d4f2;
+  --acc:#6a2aad; --acc-ink:#ffffff; --acc-tint:#f0e8fa; --acc-text:#6a2aad;
+  --icon:#6a2aad; --aqua:#00ccff; --aqua-ink:#282564; --wa:#177a41; --err:#b3261e;
+  --shadow:0 12px 32px rgba(40,37,100,.12);
+  --font:Montserrat,"Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#131230; --card:#1e1c48; --ink:#f3f2fc; --soft:#b9b6dc; --line:#3a3776;
+    --band:#211f58; --band-ink:#ffffff; --band-soft:#cfcdf0;
+    --acc:#7d3cc4; --acc-ink:#ffffff; --acc-tint:#2d2468; --acc-text:#7fe3ff;
+    --icon:#ffffff; --aqua:#00ccff; --aqua-ink:#282564; --wa:#177a41; --err:#ffb4ab;
+    --shadow:0 12px 32px rgba(0,0,0,.35);
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#131230; --card:#1e1c48; --ink:#f3f2fc; --soft:#b9b6dc; --line:#3a3776;
+  --band:#211f58; --band-ink:#ffffff; --band-soft:#cfcdf0;
+  --acc:#7d3cc4; --acc-ink:#ffffff; --acc-tint:#2d2468; --acc-text:#7fe3ff;
+  --icon:#ffffff; --aqua:#00ccff; --aqua-ink:#282564; --wa:#177a41; --err:#ffb4ab;
+  --shadow:0 12px 32px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#f7f6fc;background:var(--bg);color:#1b1a3d;color:var(--ink);font:400 16px/1.55 var(--font);overflow-x:hidden}
+.pad{padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:720px;margin:0 auto}
+[hidden]{display:none!important}
+
+/* Banda */
+.top{background:#282564;background:var(--band);color:#fff;color:var(--band-ink);padding-top:26px;padding-bottom:92px;position:relative;overflow:hidden}
+.top::after{content:"";position:absolute;right:-46px;top:-36px;width:190px;height:190px;border:2px solid var(--aqua);opacity:.32;transform:rotate(45deg);border-radius:28px;pointer-events:none}
+.host{display:flex;align-items:center;gap:12px;margin:0 0 22px;position:relative}
+.ava{flex:none;width:52px;height:52px;border-radius:50%;background:var(--aqua);color:var(--aqua-ink);font-weight:800;font-size:17px;display:grid;place-items:center;overflow:hidden;border:2px solid var(--aqua)}
+.ava img{width:100%;height:100%;object-fit:cover;display:block}
+.host>div:nth-child(2){flex:1}
+.wabtn{flex:none;width:46px;height:46px;border-radius:50%;background:#177a41;background:var(--wa);color:#fff;display:grid;place-items:center;position:relative;z-index:1}
+.wabtn svg{width:26px;height:26px}
+.wabtn:hover,.wa2:hover{filter:brightness(1.12)}
+.wabtn:focus-visible{outline:3px solid var(--aqua);outline-offset:3px}
+.redes{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:10px}
+.redes a{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--line);color:var(--acc-text);background:var(--card)}
+.redes a:hover{border-color:var(--acc)}
+.redes a:focus-visible{outline:3px solid var(--aqua);outline-offset:3px}
+.redes a.wa{background:#177a41;background:var(--wa);border-color:var(--wa);color:#fff}
+.redes svg{width:22px;height:22px}
+.redes.mx span{font-size:13.5px;font-weight:600;color:var(--soft);margin-right:2px}
+.wa2{background:#177a41;background:var(--wa);color:#fff;font-size:15px;min-height:46px;padding:10px 20px;margin-top:6px}
+.host .ava{width:64px;height:64px}
+.host b{display:block;font-weight:700;font-size:16px;line-height:1.2}
+.host span.role{display:block;font-size:13.5px;color:var(--band-soft);line-height:1.35;margin-top:3px}
+h1{font:800 clamp(30px,7.4vw,46px)/1.08 var(--font);letter-spacing:-.02em;margin:0 0 12px;max-width:17ch;text-wrap:balance}
+h1 em{font-style:normal;color:var(--aqua)}
+.lead{font-size:17px;max-width:50ch;margin:0}
+.quick{display:inline-flex;align-items:center;gap:8px;margin:16px 0 0;font-size:14px;font-weight:600;color:var(--aqua)}
+.quick i{width:8px;height:8px;border-radius:50%;background:var(--aqua);display:block}
+
+/* Panel de pasos */
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;margin-top:-64px;position:relative;box-shadow:var(--shadow);scroll-margin-top:12px}
+.prog{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 20px;padding:0}
+.prog li{font-size:12.5px;font-weight:600;color:var(--soft);padding-top:10px;border-top:4px solid var(--line);line-height:1.3}
+.prog li.ok{border-top-color:var(--acc)}
+.prog li.now{border-top-color:var(--aqua);color:var(--ink)}
+.prog li span{display:block;font-weight:500}
+h2.q{font:700 22px/1.2 var(--font);margin:0 0 6px;text-wrap:balance;outline:none}
+.sub{color:var(--soft);font-size:15px;margin:0 0 18px}
+
+/* Opciones de espacio */
+.opts{display:grid;gap:12px;margin-bottom:24px}
+.opt{display:flex;gap:14px;align-items:flex-start;border:2px solid var(--line);border-radius:16px;padding:16px;cursor:pointer;position:relative;background:var(--card)}
+.opt:hover{border-color:var(--acc)}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt.on{border-color:var(--acc);background:var(--acc-tint)}
+.opt.focus{outline:3px solid var(--aqua);outline-offset:3px}
+.opt svg{width:52px;height:40px;flex:none;margin-top:2px}
+.opt svg .a{stroke:var(--icon)} .opt svg .b{stroke:var(--aqua)}
+.opt .txt{flex:1}
+.opt h3{font:700 18px/1.2 var(--font);margin:0 0 4px}
+.opt p{margin:0;color:var(--soft);font-size:15px}
+.opt .meta{display:block;margin-top:8px;font-size:13.5px;font-weight:600;color:var(--acc-text)}
+.badge{display:inline-block;background:var(--aqua);color:var(--aqua-ink);font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;margin-bottom:8px}
+.opt>.tick{border-radius:8px}
+.tick{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;background:var(--card);margin-top:2px}
+.on>.tick{background:var(--acc);border-color:var(--acc)}
+.on>.tick::after{content:"";width:7px;height:12px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:translateY(-1px) rotate(45deg)}
+
+.lab,legend{font-weight:600;font-size:16px;margin:0 0 8px;padding:0;display:block}
+.hint{font-weight:400;color:var(--soft);font-size:14px}
+fieldset{border:0;padding:0;margin:0 0 24px}
+.modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.mode{display:flex;gap:10px;align-items:flex-start;border:2px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;position:relative;min-height:64px;background:var(--card)}
+.mode input{position:absolute;opacity:0;pointer-events:none}
+.mode.on{border-color:var(--acc);background:var(--acc-tint)}
+.mode.focus{outline:3px solid var(--aqua);outline-offset:3px}
+.mode .txt{flex:1}
+.mode b{display:block;font-size:15.5px;font-weight:700;line-height:1.25}
+.mode small{display:block;font-size:13.5px;color:var(--soft);margin-top:2px;line-height:1.3}
+.modes.bad .mode,.opts.bad .opt{border-color:var(--err)}
+
+/* Chips */
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{position:relative;display:inline-flex}
+.chip input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.chip span{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border:1.5px solid var(--line);border-radius:999px;background:var(--card);font-size:15px;min-height:44px;line-height:1.3}
+.chip input:checked+span{background:var(--acc);border-color:var(--acc);color:var(--acc-ink);font-weight:600}
+.chip input:checked+span::before{content:"";width:6px;height:11px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);flex:none}
+.chip input:focus-visible+span{outline:3px solid var(--aqua);outline-offset:2px}
+.chips.bad .chip span{border-color:var(--err)}
+
+/* Campos */
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:16px}
+.field{margin-bottom:16px}
+input[type=text],input[type=email],input[type=tel],select,textarea{width:100%;font:400 16px/1.4 var(--font);color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px}
+select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--soft) 50%),linear-gradient(135deg,var(--soft) 50%,transparent 50%);background-position:calc(100% - 20px) 21px,calc(100% - 14px) 21px;background-size:6px 6px;background-repeat:no-repeat;padding-right:38px}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--aqua);outline-offset:1px;border-color:var(--acc)}
+.bad>input,.bad>select,input.bad,select.bad{border-color:var(--err)}
+textarea{min-height:92px;resize:vertical}
+.tel{display:grid;grid-template-columns:92px minmax(0,1fr);gap:8px}
+.check{display:flex;gap:12px;align-items:flex-start;min-height:44px;cursor:pointer;font-size:15px;margin:4px 0 20px}
+.check input{width:22px;height:22px;margin:1px 0 0;flex:none;accent-color:var(--acc)}
+
+/* Resumen */
+.pase{border:1.5px dashed var(--acc);border-radius:16px;padding:16px;margin:0 0 18px;background:var(--acc-tint)}
+.pase b.t{display:block;font-size:16px;font-weight:700;margin-bottom:8px}
+.pase dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;font-size:14.5px}
+.pase dt{color:var(--soft)} .pase dd{margin:0;font-weight:600}
+
+/* Botones */
+.nav{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:700 16px/1.2 var(--font);text-decoration:none;border-radius:999px;padding:14px 24px;min-height:52px;border:0;cursor:pointer}
+.next{background:var(--acc);color:var(--acc-ink);flex:1}
+.next:hover,.main:hover{filter:brightness(1.1)}
+.back{background:transparent;color:var(--ink);border:1.5px solid var(--line);font-weight:600;padding:14px 20px}
+.main{background:#177a41;background:var(--wa);color:#fff;flex:1}
+.btn:focus-visible{outline:3px solid var(--aqua);outline-offset:3px}
+.btn svg{width:22px;height:22px;flex:none}
+.err{color:var(--err);font-size:15px;font-weight:600;margin:0 0 12px}
+.note{color:var(--soft);font-size:14px;margin:12px 0 0}
+.sigue{margin:0 0 20px;padding-left:22px;font-size:15.5px}
+.sigue li{margin-bottom:8px;padding-left:4px}
+.sigue li::marker{font-weight:700;color:var(--acc-text)}
+.done b{display:block;font-size:16px;margin-bottom:4px}
+.done p{margin:0;font-size:15px;color:var(--soft)}
+.copy{margin-top:10px;font:600 14px var(--font);color:var(--acc-text);background:transparent;border:1.5px solid var(--line);border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer}
+.direct{text-align:center;margin:18px 0 0;font-size:15px;color:var(--soft)}
+.direct a{color:var(--acc-text);font-weight:600;text-underline-offset:3px;display:inline-block;padding:10px 4px}
+
+/* Quién invita */
+.about{display:flex;gap:16px;align-items:flex-start;margin:36px 0 48px}
+.about .ava{width:72px;height:72px;font-size:22px}
+.retrato{flex:none;width:200px;aspect-ratio:4/5;object-fit:cover;border-radius:18px;display:block}
+.about h2{font:700 18px/1.25 var(--font);margin:0 0 6px}
+.about p{margin:0 0 8px;font-size:15px;color:var(--soft);max-width:60ch}
+.about p b{color:var(--ink);font-weight:600}
+footer{border-top:1px solid var(--line);padding-top:18px;padding-bottom:26px;color:var(--soft);font-size:14px;display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between}
+footer b{color:var(--ink);font-weight:700}
+
+@media(max-width:600px){
+  .row,.modes{grid-template-columns:minmax(0,1fr)}
+  .panel{padding:18px 16px}
+  .opt svg{display:none}
+  .about{flex-direction:column}
+  .retrato{width:100%;max-width:340px}
+}
+@media(prefers-reduced-motion:no-preference){.opt,.mode,.prog li{transition:border-color .15s,background-color .15s}}
+</style>
+</head>
+<body style="background:#f7f6fc">
+
+<header class="top pad" style="background:#282564;color:#ffffff">
+  <div class="wrap">
+    <div class="host">
+      <div class="ava"><span class="mono" aria-hidden="true">DD</span><img class="foto" alt="Doris Delgado" hidden></div>
+      <div>
+        <b>Doris Delgado</b>
+        <span class="role">Psicóloga organizacional y estratega de aprendizaje. Lidero SOOM Metrix.</span>
+      </div>
+    </div>
+    <h1>Conversemos de aprendizaje con <em>un café</em></h1>
+    <p class="lead">Un espacio para compartir entre colegas de L&amp;D: los retos que tenemos entre manos y lo que nos está funcionando en distintas organizaciones de Latinoamérica.</p>
+    <p class="quick"><i aria-hidden="true"></i>3 pasos · menos de 2 minutos</p>
+  </div>
+</header>
+
+<main class="pad">
+  <div class="wrap">
+    <form class="panel" id="f" novalidate>
+      <ol class="prog" id="prog" aria-label="Avance">
+        <li class="now">Paso 1<span>Tu espacio</span></li>
+        <li>Paso 2<span>Tus temas</span></li>
+        <li>Paso 3<span>Tus datos</span></li>
+      </ol>
+
+      <!-- Paso 1 -->
+      <section id="p1">
+        <h2 class="q" tabindex="-1">¿Cómo te gustaría conversar?</h2>
+        <p class="sub">Elige una opción o las dos.</p>
+        <div class="opts" id="tipos" role="group" aria-label="Tipo de espacio">
+          <label class="opt on" for="tipo-individual">
+            <input type="checkbox" name="tipo" value="Conversación individual" id="tipo-individual" checked>
+            <svg viewBox="0 0 64 48" aria-hidden="true"><g fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path class="a" d="M18 18h22v14a11 11 0 0 1-11 11 11 11 0 0 1-11-11z"/><path class="a" d="M40 22h4a5 5 0 0 1 0 10h-4"/><path class="b" d="M25 12c0-3 3-3 3-6M31 12c0-3 3-3 3-6"/></g></svg>
+            <span class="txt">
+              <span class="badge">Ideal si tienes un reto concreto</span>
+              <h3>Conversación individual</h3>
+              <p>Tú y yo, conversando sobre un reto de aprendizaje de tu organización.</p>
+              <span class="meta">Unos 20 minutos</span>
+            </span>
+            <span class="tick" aria-hidden="true"></span>
+          </label>
+          <label class="opt" for="tipo-grupal">
+            <input type="checkbox" name="tipo" value="Mesa pequeña" id="tipo-grupal">
+            <svg viewBox="0 0 64 48" aria-hidden="true"><g fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path class="a" d="M4 22h16v10a8 8 0 0 1-8 8 8 8 0 0 1-8-8z"/><path class="a" d="M24 18h16v14a8 8 0 0 1-8 8 8 8 0 0 1-8-8z"/><path class="a" d="M44 22h16v10a8 8 0 0 1-8 8 8 8 0 0 1-8-8z"/><path class="b" d="M28 12c0-3 3-3 3-6M34 12c0-3 3-3 3-6"/></g></svg>
+            <span class="txt">
+              <h3>Mesa pequeña</h3>
+              <p>Un intercambio entre profesionales de L&amp;D sobre lo que nos está funcionando y lo que no.</p>
+              <span class="meta">Armo las mesas según los temas que elijan</span>
+            </span>
+            <span class="tick" aria-hidden="true"></span>
+          </label>
+        </div>
+
+        <fieldset>
+          <legend>¿Presencial o virtual?</legend>
+          <div class="modes" id="modos">
+            <label class="mode" for="modo-0">
+              <input type="radio" name="modo" id="modo-0" value="Presencial en Barranquilla (miércoles 2 o jueves 3 de diciembre)">
+              <span class="txt"><b>Presencial en Barranquilla</b><small>Miércoles 2 o jueves 3 de diciembre</small></span>
+              <span class="tick" aria-hidden="true"></span>
+            </label>
+            <label class="mode" for="modo-1">
+              <input type="radio" name="modo" id="modo-1" value="Virtual (desde el jueves 10 de diciembre)">
+              <span class="txt"><b>Virtual</b><small>Desde el jueves 10 de diciembre</small></span>
+              <span class="tick" aria-hidden="true"></span>
+            </label>
+          </div>
+        </fieldset>
+
+        <p class="err" id="err1" role="alert" hidden></p>
+        <div class="nav"><button type="button" class="btn next" id="sig1">Continuar</button></div>
+      </section>
+
+      <!-- Paso 2 -->
+      <section id="p2" hidden>
+        <h2 class="q" tabindex="-1">¿De qué te gustaría conversar?</h2>
+        <p class="sub">Elige los temas que más te interesan. Con eso preparo la conversación.</p>
+        <fieldset>
+          <legend>Temas <span class="hint">Puedes elegir varios</span></legend>
+          <div class="chips" id="temas"></div>
+        </fieldset>
+        <fieldset>
+          <legend>¿Qué te motiva a conversar? <span class="hint">Opcional</span></legend>
+          <div class="chips" id="motivos"></div>
+        </fieldset>
+        <div class="field" style="margin-bottom:24px">
+          <label class="lab" for="reto">¿Hay algún reto que te gustaría resolver? <span class="hint">Opcional</span></label>
+          <textarea id="reto" placeholder="Cuéntame un poquito…"></textarea>
+        </div>
+        <p class="err" id="err2" role="alert" hidden></p>
+        <div class="nav">
+          <button type="button" class="btn back" id="atr2">Atrás</button>
+          <button type="button" class="btn next" id="sig2">Continuar</button>
+        </div>
+      </section>
+
+      <!-- Paso 3 -->
+      <section id="p3" hidden>
+        <h2 class="q" tabindex="-1">¿A quién le escribo para coordinar?</h2>
+        <p class="sub">Último paso. Te respondo por WhatsApp.</p>
+        <div class="row">
+          <div><label class="lab" for="nombre">Nombre y apellido</label><input type="text" id="nombre" autocomplete="name"></div>
+          <div><label class="lab" for="org">Organización</label><input type="text" id="org" autocomplete="organization"></div>
+        </div>
+        <div class="row">
+          <div><label class="lab" for="cargo">Cargo</label><input type="text" id="cargo" autocomplete="organization-title"></div>
+          <div><label class="lab" for="pais">País</label><select id="pais" autocomplete="country-name"><option value="">Elige tu país</option></select></div>
+        </div>
+        <div class="field">
+          <label class="lab" for="cel">WhatsApp</label>
+          <div class="tel">
+            <input type="tel" id="cod" aria-label="Código de país" placeholder="+57" inputmode="tel" autocomplete="tel-country-code">
+            <input type="tel" id="cel" placeholder="Tu número" inputmode="tel" autocomplete="tel-national">
+          </div>
+        </div>
+        <div class="field">
+          <label class="lab" for="correo">Correo corporativo <span class="hint">Opcional</span></label>
+          <input type="email" id="correo" autocomplete="email" inputmode="email" placeholder="nombre@tuorganizacion.com">
+        </div>
+        <label class="check" for="comunidad">
+          <input type="checkbox" id="comunidad">
+          <span>Quiero que me avises de próximos espacios de conversación entre profesionales de L&amp;D.</span>
+        </label>
+
+        <div class="pase" id="pase" aria-live="polite">
+          <b class="t" id="paseT">Tu café con Doris</b>
+          <dl id="paseD"></dl>
+        </div>
+
+        <p class="err" id="err3" role="alert" hidden></p>
+        <div class="nav">
+          <button type="button" class="btn back" id="atr3">Atrás</button>
+          <a class="btn main" id="enviar" href="#" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.4 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.3.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>
+            Enviar por WhatsApp
+          </a>
+        </div>
+        <p class="note" id="nota"></p>
+      </section>
+
+      <!-- Cierre -->
+      <section id="p4" hidden>
+        <h2 class="q" tabindex="-1" id="graciasT">¡Gracias! Ya casi está.</h2>
+        <p class="sub">Se abrió WhatsApp con tu mensaje listo. Esto es lo que sigue:</p>
+        <ol class="sigue">
+          <li><b>Dale a enviar en WhatsApp</b> para que tu mensaje me llegue.</li>
+          <li><b>Te respondo por ahí</b> para coordinar día y hora.</li>
+          <li id="sigueMesa" hidden><b>Armo las mesas por temas</b> y te cuento con quiénes vas a compartir.</li>
+        </ol>
+        <div class="pase">
+          <b class="t">Mientras tanto, para ir calentando el café</b>
+          <p style="margin:0;font-size:15px">Piensa en una práctica de aprendizaje que te haya funcionado este año. En este espacio todos compartimos, y la tuya puede ser justo la que otra persona necesita.</p>
+        </div>
+        <div class="nav">
+          <a class="btn main" id="reabrir" href="#" target="_blank" rel="noopener">Abrir WhatsApp otra vez</a>
+        </div>
+        <p class="note">¿No se abrió WhatsApp? Copia tu mensaje y escríbeme al <span class="numtxt"></span>.</p>
+        <div class="nav" style="margin-top:10px">
+          <button type="button" class="copy" id="copiar" style="margin-top:0">Copiar mi mensaje</button>
+          <button type="button" class="copy" id="editar" style="margin-top:0">Editar mis respuestas</button>
+        </div>
+      </section>
+    </form>
+
+    <section class="about" aria-labelledby="ab">
+      <div class="ava" id="ava2"><span class="mono" aria-hidden="true">DD</span></div>
+      <img class="retrato" id="retrato" alt="Doris Delgado sentada junto a una mesa, sonriendo" hidden>
+      <div>
+        <h2 id="ab">Quién te invita</h2>
+        <p>Soy <b>Doris Delgado</b>, psicóloga organizacional y estratega en aprendizaje y desarrollo del talento. Lidero SOOM Metrix, donde diseñamos experiencias de aprendizaje.</p>
+        <p>He liderado y participado en <b>más de 200 proyectos para más de 55 organizaciones</b> de Latinoamérica y Europa, entre ellas Banco Mundial, Inchcape, BCP y Minedu. Mi trabajo conecta el aprendizaje con los resultados del negocio, integrando el diseño de experiencias y la inteligencia artificial.</p>
+<div class="redes" id="redes" aria-label="Redes de Doris Delgado"></div>
+        <div class="redes mx" id="redesMx" aria-label="Redes de SOOM Metrix" hidden><span>SOOM Metrix</span></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script>
+(function(){
+  /* ===== Configuración ===== */
+  var WA = "51923943156";            // número con código de país, sin + ni espacios
+  var WA_VISIBLE = "+51 923 943 156";
+  var ENDPOINT = "";                 // URL de la aplicación web de Apps Script que guarda en la hoja de cálculo
+  var FOTO = "doris.jpg";            // foto pequeña del encabezado (misma carpeta que este archivo)
+  var FOTO2 = "doris-conversa.jpg";  // foto de "Quién te invita"
+  /* Redes: un ícono aparece solo si su enlace está completo */
+  var REDES = {
+    instagram: "https://www.instagram.com/dorisdelgado.learning/",
+    linkedin: "",
+    metrixLinkedin: "",
+    metrixInstagram: "",
+    metrixWeb: ""
+  };
+  var SALUDO = "Hola Doris, vi tu publicación del Learning Latam Fest y me gustaría conversar.";
+  var temas = ["Medición del impacto","Diseño de experiencias de aprendizaje","IA y tecnología en L&D","Gestión del conocimiento","Estrategia de L&D","Gamificación y engagement","Otro"];
+  var motivos = ["Conocer buenas prácticas de otras organizaciones","Conectar con otros profesionales de L&D","Explorar tendencias e innovación","Resolver un reto específico de mi organización","Identificar nuevas soluciones o aliados"];
+  var paises = [["Colombia","+57"],["Argentina","+54"],["Bolivia","+591"],["Brasil","+55"],["Chile","+56"],["Costa Rica","+506"],["Cuba","+53"],["Ecuador","+593"],["El Salvador","+503"],["España","+34"],["Estados Unidos","+1"],["Guatemala","+502"],["Honduras","+504"],["México","+52"],["Nicaragua","+505"],["Panamá","+507"],["Paraguay","+595"],["Perú","+51"],["Puerto Rico","+1"],["República Dominicana","+1"],["Uruguay","+598"],["Venezuela","+58"],["Otro país",""]];
+
+  var ORIGEN = "Learning Latam Fest 2026";
+  try { var o = new URLSearchParams(location.search).get("o"); if (o) ORIGEN += " · " + o.replace(/[^\w áéíóúñ-]/gi,"").slice(0,30); } catch(_){}
+
+  function $(id){ return document.getElementById(id); }
+  function all(sel){ return Array.prototype.slice.call(document.querySelectorAll(sel)); }
+  function txt(id){ return $(id).value.trim(); }
+  function vals(n){ return all('input[name="'+n+'"]:checked').map(function(x){ return x.value; }); }
+  function enlace(t){ return "https://wa.me/" + WA + "?text=" + encodeURIComponent(t); }
+
+  /* ===== Contenido dinámico ===== */
+  function pintar(contId, group, lista){
+    var cont = $(contId);
+    lista.forEach(function(v,i){
+      var l = document.createElement("label"); l.className = "chip";
+      var inp = document.createElement("input"); inp.type = "checkbox"; inp.name = group; inp.id = group + "-" + i; inp.value = v;
+      var s = document.createElement("span"); s.textContent = v;
+      l.appendChild(inp); l.appendChild(s); cont.appendChild(l);
+    });
+  }
+  pintar("temas","tema",temas);
+  pintar("motivos","motivo",motivos);
+  paises.forEach(function(p){
+    var o = document.createElement("option"); o.value = p[0]; o.textContent = p[0]; o.setAttribute("data-cod", p[1]); $("pais").appendChild(o);
+  });
+  $("pais").addEventListener("change", function(){
+    var o = $("pais").options[$("pais").selectedIndex];
+    var c = o ? o.getAttribute("data-cod") : "";
+    if (c) $("cod").value = c;
+  });
+  (function(){
+    var IC = {
+      wa: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.4 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.3.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>',
+      ig: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="1" fill="currentColor" stroke="none"/></svg>',
+      li: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5.2 8.9h3V19h-3zM6.7 4.6a1.7 1.7 0 1 1 0 3.4 1.7 1.7 0 0 1 0-3.4zM10.4 8.9h2.9v1.4c.5-.9 1.6-1.6 3.1-1.6 2.6 0 3.4 1.6 3.4 4.2V19h-3v-5.4c0-1.3-.4-2.1-1.5-2.1-1.200 0-1.900.8-1.900 2.200V19h-3z"/></svg>',
+      web: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.500 2.300 3.800 5.100 3.800 8.500s-1.300 6.200-3.800 8.500c-2.500-2.300-3.800-5.100-3.800-8.500S9.500 5.800 12 3.500z"/></svg>'
+    };
+    function icono(cont, url, ic, nombre, cls){
+      if (!url) return 0;
+      var a = document.createElement("a"); a.href = url; a.target = "_blank"; a.rel = "noopener";
+      a.setAttribute("aria-label", nombre); a.title = nombre; if (cls) a.className = cls; a.innerHTML = ic; cont.appendChild(a); return 1;
+    }
+    var r = $("redes");
+    icono(r, enlace(SALUDO), IC.wa, "Escribirle a Doris por WhatsApp", "wa");
+    icono(r, REDES.linkedin, IC.li, "LinkedIn de Doris Delgado");
+    icono(r, REDES.instagram, IC.ig, "Instagram de Doris Delgado");
+    var m = $("redesMx"), n = 0;
+    n += icono(m, REDES.metrixLinkedin, IC.li, "LinkedIn de SOOM Metrix");
+    n += icono(m, REDES.metrixInstagram, IC.ig, "Instagram de SOOM Metrix");
+    n += icono(m, REDES.metrixWeb, IC.web, "Sitio web de SOOM Metrix");
+    m.hidden = !n;
+  })();
+  all(".numtxt").forEach(function(n){ n.textContent = WA_VISIBLE; });
+  all(".directo").forEach(function(a){ a.href = enlace(SALUDO); });
+  $("nota").textContent = ENDPOINT
+    ? "Al enviar, tus respuestas se guardan para coordinar esta conversación y se abre WhatsApp con el mensaje listo; solo tienes que darle a enviar."
+    : "Se abre WhatsApp con tus respuestas listas; solo tienes que darle a enviar. Tus datos se usan únicamente para coordinar esta conversación.";
+
+  /* Foto: si el archivo existe junto a la página, reemplaza las iniciales */
+  (function(){
+    var probe = new Image();
+    probe.addEventListener("load", function(){
+      all("img.foto").forEach(function(im){ im.src = FOTO; im.hidden = false; var m = im.parentNode.querySelector(".mono"); if (m) m.hidden = true; });
+    });
+    probe.src = FOTO;
+    var p2 = new Image();
+    p2.addEventListener("load", function(){ $("retrato").src = FOTO2; $("retrato").hidden = false; $("ava2").hidden = true; });
+    p2.src = FOTO2;
+  })();
+
+  /* La opción presencial se ajusta sola: el jueves 3 dice "hoy" y desde el viernes 4 desaparece */
+  (function(){
+    var ahora = Date.now(), jue = Date.UTC(2026,11,3,5,0), vie = Date.UTC(2026,11,4,5,0), m0 = $("modo-0");
+    if (ahora >= vie){ m0.checked = false; m0.parentNode.hidden = true; $("modo-1").checked = true; $("modos").style.gridTemplateColumns = "minmax(0,1fr)"; }
+    else if (ahora >= jue){ m0.value = "Presencial en Barranquilla (jueves 3 de diciembre)"; m0.parentNode.querySelector("small").textContent = "Hoy, jueves 3 de diciembre"; }
+  })();
+
+  /* ===== Tarjetas tipo radio ===== */
+  function pintarRadios(){
+    all(".opt, .mode").forEach(function(c){ c.classList.toggle("on", c.querySelector("input").checked); });
+  }
+  all(".opt input, .mode input").forEach(function(inp){
+    inp.addEventListener("focus", function(){ try { if (inp.matches(":focus-visible")) inp.parentNode.classList.add("focus"); } catch(_){} });
+    inp.addEventListener("blur", function(){ inp.parentNode.classList.remove("focus"); });
+  });
+
+  /* ===== Mensaje y datos ===== */
+  function telefono(){
+    var c = txt("cod").replace(/[^\d+]/g,""), n = txt("cel").replace(/[^\d]/g,"");
+    if (!n) return "";
+    if (c && c.charAt(0) !== "+") c = "+" + c;
+    return (c ? c + " " : "") + n;
+  }
+  function datos(){
+    return {
+      nombre: txt("nombre"), organizacion: txt("org"), cargo: txt("cargo"), pais: $("pais").value,
+      whatsapp: telefono(), correo: txt("correo"),
+      espacio: vals("tipo").join(", "), modalidad: vals("modo").join(", "),
+      temas: vals("tema").join(", "), motivacion: vals("motivo").join(", "),
+      reto: txt("reto"), avisos: $("comunidad").checked ? "Sí" : "No", origen: ORIGEN
+    };
+  }
+  function mensaje(){
+    var d = datos(), lines = [SALUDO, ""];
+    function add(k,v){ if (v) lines.push(k + ": " + v); }
+    add("Nombre", d.nombre); add("Organización", d.organizacion); add("Cargo", d.cargo); add("País", d.pais);
+    add("WhatsApp", d.whatsapp); add("Correo", d.correo);
+    add("Espacio", d.espacio); add("Modalidad", d.modalidad); add("Temas", d.temas);
+    add("Me motiva", d.motivacion); add("Reto", d.reto);
+    if (d.avisos === "Sí") lines.push("Avísame de próximos espacios: Sí");
+    return lines.join("\n");
+  }
+  var guardado = "";
+  function guardar(){
+    if (!ENDPOINT) return;
+    var d = datos(), firma = JSON.stringify(d);
+    if (firma === guardado) return;
+    guardado = firma;
+    try {
+      var body = new URLSearchParams(); Object.keys(d).forEach(function(k){ body.append(k, d[k]); });
+      fetch(ENDPOINT, {method:"POST", mode:"no-cors", keepalive:true, body:body}).catch(function(){});
+    } catch(_){}
+  }
+
+  /* ===== Resumen ===== */
+  function resumen(){
+    var d = datos(), dl = $("paseD"); dl.textContent = "";
+    var nombre = d.nombre.split(/\s+/)[0];
+    $("paseT").textContent = nombre ? "Listo, " + nombre + ". Este es tu café con Doris:" : "Tu café con Doris";
+    [["Espacio", d.espacio], ["Modalidad", d.modalidad], ["Temas", d.temas]].forEach(function(r){
+      if (!r[1]) return;
+      var dt = document.createElement("dt"); dt.textContent = r[0];
+      var dd = document.createElement("dd"); dd.textContent = r[1];
+      dl.appendChild(dt); dl.appendChild(dd);
+    });
+  }
+
+  /* ===== Validación por paso ===== */
+  function frase(p){ return p.length === 1 ? p[0] : p.slice(0,-1).join(", ") + " y " + p[p.length-1]; }
+  function falta(n){
+    var m = [];
+    if (n === 1){
+      if (!vals("tipo").length) m.push({t:"elegir al menos un tipo de espacio", el:$("tipo-individual"), box:$("tipos")});
+      if (!vals("modo").length) m.push({t:"elegir si prefieres presencial o virtual", el:$("modo-0"), box:$("modos")});
+    } else if (n === 2){
+      if (!vals("tema").length) m.push({t:"elegir al menos un tema", el:$("tema-0"), box:$("temas")});
+    } else {
+      if (txt("nombre").split(/\s+/).filter(Boolean).length < 2) m.push({t:"tu nombre y apellido", el:$("nombre")});
+      if (!txt("org")) m.push({t:"tu organización", el:$("org")});
+      if (!txt("cargo")) m.push({t:"tu cargo", el:$("cargo")});
+      if (!$("pais").value) m.push({t:"tu país", el:$("pais")});
+      if (txt("cel").replace(/[^\d]/g,"").length < 6) m.push({t:"tu número de WhatsApp", el:$("cel")});
+      if (txt("correo") && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(txt("correo"))) m.push({t:"revisar el correo (parece incompleto)", el:$("correo")});
+    }
+    return m;
+  }
+  var avisado = {1:false, 2:false, 3:false};
+  function mostrar(n){
+    var m = falta(n), err = $("err"+n);
+    all("#p"+n+" .bad").forEach(function(x){ x.classList.remove("bad"); x.removeAttribute("aria-invalid"); });
+    if (!m.length){ err.hidden = true; avisado[n] = false; return true; }
+    m.forEach(function(x){ (x.box || x.el).classList.add("bad"); if (!x.box) x.el.setAttribute("aria-invalid","true"); });
+    err.textContent = "Para continuar me falta " + frase(m.map(function(x){ return x.t; })) + ".";
+    err.hidden = false; avisado[n] = true;
+    return false;
+  }
+  function enfocarPrimero(n){
+    var m = falta(n); if (!m.length) return;
+    (m[0].box || m[0].el).scrollIntoView({behavior:"smooth", block:"center"});
+    try { m[0].el.focus({preventScroll:true}); } catch(_){}
+  }
+
+  /* ===== Navegación ===== */
+  var paso = 1;
+  function ir(n){
+    paso = n;
+    [1,2,3,4].forEach(function(i){ $("p"+i).hidden = (i !== n); });
+    all("#prog li").forEach(function(li,i){
+      li.classList.toggle("ok", i+1 < n); li.classList.toggle("now", i+1 === n);
+      if (i+1 === n) li.setAttribute("aria-current","step"); else li.removeAttribute("aria-current");
+    });
+    if (n === 3) resumen();
+    $("f").scrollIntoView({behavior:"smooth", block:"start"});
+    var h = $("p"+n).querySelector("h2"); try { h.focus({preventScroll:true}); } catch(_){}
+  }
+  function avanzar(n){ if (mostrar(n)) ir(n+1); else enfocarPrimero(n); }
+  $("sig1").addEventListener("click", function(){ avanzar(1); });
+  $("sig2").addEventListener("click", function(){ avanzar(2); });
+  $("atr2").addEventListener("click", function(){ ir(1); });
+  $("atr3").addEventListener("click", function(){ ir(2); });
+  $("editar").addEventListener("click", function(){ ir(3); });
+
+  function actualizar(){
+    pintarRadios();
+    $("enviar").href = enlace(mensaje());
+    if (avisado[paso]) mostrar(paso);
+    if (paso === 3) resumen();
+  }
+  document.addEventListener("input", actualizar);
+  document.addEventListener("change", actualizar);
+  actualizar();
+
+  $("enviar").addEventListener("click", function(e){
+    if (!mostrar(3)){ e.preventDefault(); enfocarPrimero(3); return; }
+    var url = enlace(mensaje());
+    $("enviar").href = url; $("reabrir").href = url;
+    guardar();
+    var nombre = txt("nombre").split(/\s+/)[0];
+    $("graciasT").textContent = "¡Gracias, " + nombre + "! Ya casi está.";
+    $("sigueMesa").hidden = vals("tipo").indexOf("Mesa pequeña") === -1;
+    setTimeout(function(){ ir(4); }, 400);
+  });
+
+  $("copiar").addEventListener("click", function(){
+    var b = $("copiar"), t = mensaje();
+    function ok(){ b.textContent = "Mensaje copiado"; }
+    function manual(){
+      var ta = document.createElement("textarea"); ta.value = t; ta.setAttribute("readonly","");
+      ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); ok(); } catch(_){ b.textContent = "No se pudo copiar"; }
+      document.body.removeChild(ta);
+    }
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, manual);
+      else manual();
+    } catch(_){ manual(); }
+  });
+
+  $("f").addEventListener("submit", function(e){ e.preventDefault(); });
+})();
+</script>
+</body>
+</html>
