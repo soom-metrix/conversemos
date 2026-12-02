@@ -110,6 +110,7 @@ h2.q{font:700 22px/1.2 var(--font);margin:0 0 6px;text-wrap:balance;outline:none
 .on>.tick::after{content:"";width:7px;height:12px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:translateY(-1px) rotate(45deg)}
 
 .lab,legend{font-weight:600;font-size:16px;margin:0 0 8px;padding:0;display:block}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .hint{font-weight:400;color:var(--soft);font-size:14px}
 fieldset{border:0;padding:0;margin:0 0 24px}
 .modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
@@ -281,17 +282,13 @@ textarea{min-height:92px;resize:vertical}
       <!-- Paso 2 -->
       <section id="p2" hidden>
         <h2 class="q" tabindex="-1">¿De qué te gustaría conversar?</h2>
-        <p class="sub">Elige los temas que más te interesan. Con eso preparo la conversación.</p>
+        <p class="sub">Elige uno o varios temas.</p>
         <fieldset>
-          <legend>Temas <span class="hint">Puedes elegir varios</span></legend>
+          <legend class="vh">Temas</legend>
           <div class="chips" id="temas"></div>
         </fieldset>
-        <fieldset>
-          <legend>¿Qué buscas en este espacio? <span class="hint">Opcional</span></legend>
-          <div class="chips" id="motivos"></div>
-        </fieldset>
         <div class="field" style="margin-bottom:24px">
-          <label class="lab" for="reto">¿Hay algún reto que te gustaría resolver? <span class="hint">Opcional</span></label>
+          <label class="lab" for="reto">¿Algún reto concreto que quieras traer? <span class="hint">Opcional</span></label>
           <textarea id="reto" placeholder="Cuéntame un poquito…"></textarea>
         </div>
         <p class="err" id="err2" role="alert" hidden></p>
@@ -412,8 +409,7 @@ textarea{min-height:92px;resize:vertical}
     metrixWeb: ""
   };
   var SALUDO = "Hola Doris, vi tu publicación del Learning Latam Fest y me gustaría conversar.";
-  var temas = ["Medición del impacto","Diseño de experiencias","IA y tecnología","Gestión del conocimiento","Estrategia de L&D","Gamificación","Otro"];
-  var motivos = ["Buenas prácticas","Conectar con colegas","Tendencias e innovación","Resolver un reto","Soluciones o aliados"];
+  var temas = ["IA en L&D","Diseño de experiencias","Estrategia de L&D","Gamificación","Medición del impacto","Gestión del conocimiento"];
   var paises = [["Colombia","+57"],["Argentina","+54"],["Bolivia","+591"],["Brasil","+55"],["Chile","+56"],["Costa Rica","+506"],["Cuba","+53"],["Ecuador","+593"],["El Salvador","+503"],["España","+34"],["Estados Unidos","+1"],["Guatemala","+502"],["Honduras","+504"],["México","+52"],["Nicaragua","+505"],["Panamá","+507"],["Paraguay","+595"],["Perú","+51"],["Puerto Rico","+1"],["República Dominicana","+1"],["Uruguay","+598"],["Venezuela","+58"],["Otro país",""]];
 
   var ORIGEN = "Learning Latam Fest 2026";
@@ -436,7 +432,6 @@ textarea{min-height:92px;resize:vertical}
     });
   }
   pintar("temas","tema",temas);
-  pintar("motivos","motivo",motivos);
   paises.forEach(function(p){
     var o = document.createElement("option"); o.value = p[0]; o.textContent = p[0]; o.setAttribute("data-cod", p[1]); $("pais").appendChild(o);
   });
@@ -515,7 +510,7 @@ textarea{min-height:92px;resize:vertical}
       nombre: txt("nombre"), organizacion: txt("org"), cargo: txt("cargo"), pais: $("pais").value,
       whatsapp: telefono(), correo: txt("correo"),
       espacio: vals("tipo").join(", "), modalidad: vals("modo").join(", "),
-      temas: vals("tema").join(", "), motivacion: vals("motivo").join(", "),
+      temas: vals("tema").join(", "), motivacion: "",
       reto: txt("reto"), avisos: $("comunidad").checked ? "Sí" : "No", origen: ORIGEN
     };
   }
