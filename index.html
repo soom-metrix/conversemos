@@ -70,6 +70,7 @@ body{margin:0;background:#f7f6fc;background:var(--bg);color:#1b1a3d;color:var(--
 .redes.mx span{font-size:13.5px;font-weight:600;color:var(--soft);margin-right:2px}
 .wa2{background:#177a41;background:var(--wa);color:#fff;font-size:15px;min-height:46px;padding:10px 20px;margin-top:6px}
 .host .ava{width:64px;height:64px}
+.host .ev{display:inline-block;margin-top:7px;font-size:12.5px;font-weight:700;color:var(--aqua);border:1.5px solid var(--aqua);border-radius:999px;padding:2px 10px;line-height:1.4}
 .host b{display:block;font-weight:700;font-size:16px;line-height:1.2}
 .host span.role{display:block;font-size:13.5px;color:var(--band-soft);line-height:1.35;margin-top:3px}
 h1{font:800 clamp(30px,7.4vw,46px)/1.08 var(--font);letter-spacing:-.02em;margin:0 0 12px;max-width:17ch;text-wrap:balance}
@@ -197,6 +198,7 @@ footer b{color:var(--ink);font-weight:700}
       <div>
         <b>Doris Delgado</b>
         <span class="role">Psicóloga organizacional y estratega de aprendizaje. Lidero SOOM Metrix.</span>
+        <span class="ev">Ponente · Learning Latam Fest 2026</span>
       </div>
     </div>
     <h1>Conversemos de aprendizaje con <em>un café</em></h1>
@@ -359,7 +361,7 @@ footer b{color:var(--ink);font-weight:700}
       <div>
         <h2 id="ab">Quién te invita</h2>
         <p>Soy <b>Doris Delgado</b>, psicóloga organizacional y estratega en aprendizaje y desarrollo del talento. Lidero SOOM Metrix, donde diseñamos experiencias de aprendizaje.</p>
-        <p>He liderado y participado en <b>más de 200 proyectos para más de 55 organizaciones</b> de Latinoamérica y Europa, entre ellas Banco Mundial, Inchcape, BCP y Minedu. Mi trabajo conecta el aprendizaje con los resultados del negocio, integrando el diseño de experiencias y la inteligencia artificial.</p>
+        <p>He liderado y participado en <b>más de 200 proyectos para más de 55 organizaciones</b>, con alcance en Latinoamérica y Europa, entre ellas Banco Mundial, Inchcape, BCP y Minedu. Mi trabajo conecta el aprendizaje con los resultados del negocio, integrando el diseño de experiencias y la inteligencia artificial.</p>
 <div class="redes" id="redes" aria-label="Redes de Doris Delgado"></div>
         <div class="redes mx" id="redesMx" aria-label="Redes de SOOM Metrix" hidden><span>SOOM Metrix</span></div>
       </div>
@@ -441,9 +443,7 @@ footer b{color:var(--ink);font-weight:700}
   })();
   all(".numtxt").forEach(function(n){ n.textContent = WA_VISIBLE; });
   all(".directo").forEach(function(a){ a.href = enlace(SALUDO); });
-  $("nota").textContent = ENDPOINT
-    ? "Al enviar, tus respuestas se guardan para coordinar esta conversación y se abre WhatsApp con el mensaje listo; solo tienes que darle a enviar."
-    : "Se abre WhatsApp con tus respuestas listas; solo tienes que darle a enviar. Tus datos se usan únicamente para coordinar esta conversación.";
+  $("nota").textContent = "Al enviar autorizas a SOOM Metrix a usar estos datos solo para coordinar esta conversación y, si marcaste la casilla, para avisarte de próximos espacios. Se abre WhatsApp con tu mensaje listo; solo tienes que darle a enviar. Puedes pedir que eliminemos tus datos cuando quieras, por ese mismo WhatsApp.";
 
   /* Foto: si el archivo existe junto a la página, reemplaza las iniciales */
   (function(){
