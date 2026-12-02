@@ -70,7 +70,8 @@ body{margin:0;background:#f7f6fc;background:var(--bg);color:#1b1a3d;color:var(--
 .redes.mx span{font-size:13.5px;font-weight:600;color:var(--soft);margin-right:2px}
 .wa2{background:#177a41;background:var(--wa);color:#fff;font-size:15px;min-height:46px;padding:10px 20px;margin-top:6px}
 .host .ava{width:64px;height:64px}
-.host .ev{display:inline-block;margin-top:7px;font-size:12.5px;font-weight:700;color:var(--aqua);border:1.5px solid var(--aqua);border-radius:999px;padding:2px 10px;line-height:1.4}
+.host .ev{display:inline-block;margin-top:7px;font-size:12.5px;font-weight:700;color:var(--aqua);border:1.5px solid var(--aqua);border-radius:12px;padding:3px 10px;line-height:1.4}
+.host .role strong{color:var(--band-ink);font-weight:600}
 .host b{display:block;font-weight:700;font-size:16px;line-height:1.2}
 .host span.role{display:block;font-size:13.5px;color:var(--band-soft);line-height:1.35;margin-top:3px}
 h1{font:800 clamp(30px,7.4vw,46px)/1.08 var(--font);letter-spacing:-.02em;margin:0 0 12px;max-width:17ch;text-wrap:balance}
@@ -197,8 +198,9 @@ footer b{color:var(--ink);font-weight:700}
       <div class="ava"><span class="mono" aria-hidden="true">DD</span><img class="foto" alt="Doris Delgado" hidden></div>
       <div>
         <b>Doris Delgado</b>
-        <span class="role">Psicóloga organizacional y estratega de aprendizaje. Lidero SOOM Metrix.</span>
-        <span class="ev">Ponente · Learning Latam Fest 2026</span>
+        <span class="role">Psicóloga organizacional y estratega de aprendizaje</span>
+        <span class="role"><strong>Líder de SOOM Metrix</strong></span>
+        <span class="ev">Ponente · Learning Latam Fest 2026 · Barranquilla, Colombia</span>
       </div>
     </div>
     <h1>Conversemos de aprendizaje con <em>un café</em></h1>
@@ -381,8 +383,9 @@ footer b{color:var(--ink);font-weight:700}
   var REDES = {
     instagram: "https://www.instagram.com/dorisdelgado.learning/",
     linkedin: "",
-    metrixLinkedin: "",
-    metrixInstagram: "",
+    metrixLinkedin: "https://www.linkedin.com/company/soom-metrix/",
+    metrixInstagram: "https://www.instagram.com/soommetrix/",
+    metrixFacebook: "https://www.facebook.com/soommetrix",
     metrixWeb: ""
   };
   var SALUDO = "Hola Doris, vi tu publicación del Learning Latam Fest y me gustaría conversar.";
@@ -424,6 +427,7 @@ footer b{color:var(--ink);font-weight:700}
       wa: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.4 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.3.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>',
       ig: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="1" fill="currentColor" stroke="none"/></svg>',
       li: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5.2 8.9h3V19h-3zM6.7 4.6a1.7 1.7 0 1 1 0 3.4 1.7 1.7 0 0 1 0-3.4zM10.4 8.9h2.9v1.4c.5-.9 1.6-1.6 3.1-1.6 2.6 0 3.4 1.6 3.4 4.2V19h-3v-5.4c0-1.3-.4-2.1-1.5-2.1-1.200 0-1.900.8-1.900 2.200V19h-3z"/></svg>',
+      fb: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.6 20.5v-7.3h2.5l.4-2.9h-2.9V8.5c0-.8.2-1.4 1.4-1.4h1.600V4.500c-.3 0-1.200-.1-2.300-.1-2.300 0-3.800 1.400-3.800 3.900v2H8v2.900h2.500v7.300z"/></svg>',
       web: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.500 2.300 3.800 5.100 3.800 8.500s-1.300 6.200-3.800 8.500c-2.500-2.300-3.800-5.100-3.800-8.500S9.500 5.800 12 3.500z"/></svg>'
     };
     function icono(cont, url, ic, nombre, cls){
@@ -438,6 +442,7 @@ footer b{color:var(--ink);font-weight:700}
     var m = $("redesMx"), n = 0;
     n += icono(m, REDES.metrixLinkedin, IC.li, "LinkedIn de SOOM Metrix");
     n += icono(m, REDES.metrixInstagram, IC.ig, "Instagram de SOOM Metrix");
+    n += icono(m, REDES.metrixFacebook, IC.fb, "Facebook de SOOM Metrix");
     n += icono(m, REDES.metrixWeb, IC.web, "Sitio web de SOOM Metrix");
     m.hidden = !n;
   })();
