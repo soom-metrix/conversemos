@@ -171,21 +171,34 @@ textarea{min-height:92px;resize:vertical}
 .direct a{color:var(--acc-text);font-weight:600;text-underline-offset:3px;display:inline-block;padding:10px 4px}
 
 /* Quién invita */
-.about{display:flex;gap:16px;align-items:flex-start;margin:36px 0 48px}
-.about .ava{width:72px;height:72px;font-size:22px}
-.retrato{flex:none;width:200px;aspect-ratio:4/5;object-fit:cover;border-radius:18px;display:block}
-.about h2{font:700 18px/1.25 var(--font);margin:0 0 6px}
-.about p{margin:0 0 8px;font-size:15px;color:var(--soft);max-width:60ch}
-.about p b{color:var(--ink);font-weight:600}
-footer{border-top:1px solid var(--line);padding-top:18px;padding-bottom:26px;color:var(--soft);font-size:14px;display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between}
-footer b{color:var(--ink);font-weight:700}
+.about{display:flex;gap:22px;align-items:center;margin:36px 0 28px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}
+.about .ava{width:72px;height:72px;font-size:22px;align-self:flex-start}
+.retrato{flex:none;width:190px;aspect-ratio:4/5;object-fit:cover;border-radius:16px;display:block}
+.abtxt{flex:1}
+.kicker{margin:0 0 2px;font-size:13px;font-weight:600;color:var(--acc-text)}
+.about h2{font:700 22px/1.2 var(--font);margin:0 0 8px}
+.about p{margin:0 0 12px;font-size:15px;color:var(--soft);max-width:52ch}
+.about p.small{font-size:13.5px;margin-bottom:14px}
+.facts{list-style:none;display:flex;flex-wrap:wrap;gap:8px 22px;margin:0 0 10px;padding:0;font-size:13.5px;color:var(--soft)}
+.facts b{display:block;font-size:17px;font-weight:700;color:var(--ink);line-height:1.25}
+.redes{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.redes a{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--line);color:var(--acc-text);background:var(--card)}
+.redes a:hover{border-color:var(--acc)}
+.redes a:focus-visible{outline:3px solid var(--aqua);outline-offset:3px}
+.redes a.wa{background:#177a41;background:var(--wa);border-color:var(--wa);color:#fff}
+.redes svg{width:20px;height:20px}
+.pie{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding:18px 0 30px}
+.pie b{display:block;font-size:15px;font-weight:700;color:var(--ink)}
+.pie span{display:block;font-size:13px;color:var(--soft)}
+.pie .redes a{width:38px;height:38px;border-color:transparent;background:transparent;color:var(--soft)}
+.pie .redes a:hover{color:var(--acc-text);border-color:var(--line)}
 
 @media(max-width:600px){
   .row,.modes{grid-template-columns:minmax(0,1fr)}
   .panel{padding:18px 16px}
   .opt svg{display:none}
-  .about{flex-direction:column}
-  .retrato{width:100%;max-width:340px}
+  .about{flex-direction:column;align-items:flex-start;padding:16px}
+  .retrato{width:100%;aspect-ratio:4/3;object-position:50% 18%}
 }
 @media(prefers-reduced-motion:no-preference){.opt,.mode,.prog li{transition:border-color .15s,background-color .15s}}
 </style>
@@ -360,14 +373,24 @@ footer b{color:var(--ink);font-weight:700}
     <section class="about" aria-labelledby="ab">
       <div class="ava" id="ava2"><span class="mono" aria-hidden="true">DD</span></div>
       <img class="retrato" id="retrato" alt="Doris Delgado sentada junto a una mesa, sonriendo" hidden>
-      <div>
-        <h2 id="ab">Quién te invita</h2>
-        <p>Soy <b>Doris Delgado</b>, psicóloga organizacional y estratega en aprendizaje y desarrollo del talento. Lidero SOOM Metrix, donde diseñamos experiencias de aprendizaje.</p>
-        <p>He liderado y participado en <b>más de 200 proyectos para más de 55 organizaciones</b>, con alcance en Latinoamérica y Europa, entre ellas Banco Mundial, Inchcape, BCP y Minedu. Mi trabajo conecta el aprendizaje con los resultados del negocio, integrando el diseño de experiencias y la inteligencia artificial.</p>
-<div class="redes" id="redes" aria-label="Redes de Doris Delgado"></div>
-        <div class="redes mx" id="redesMx" aria-label="Redes de SOOM Metrix" hidden><span>SOOM Metrix</span></div>
+      <div class="abtxt">
+        <p class="kicker" id="ab">Quién te invita</p>
+        <h2>Doris Delgado</h2>
+        <p>Psicóloga organizacional y estratega de aprendizaje. Lidero SOOM Metrix, donde diseñamos experiencias de aprendizaje que conectan con los resultados del negocio.</p>
+        <ul class="facts">
+          <li><b>+200</b> proyectos</li>
+          <li><b>+55</b> organizaciones</li>
+          <li><b>Latinoamérica y Europa</b> alcance</li>
+        </ul>
+        <p class="small">Con organizaciones como Banco Mundial, Inchcape, BCP y Minedu.</p>
+        <div class="redes" id="redes" aria-label="Redes de Doris Delgado"></div>
       </div>
     </section>
+
+    <footer class="pie">
+      <div><b>SOOM Metrix</b><span>Experiencias de aprendizaje centradas en las personas</span></div>
+      <div class="redes mx" id="redesMx" aria-label="Redes de SOOM Metrix" hidden></div>
+    </footer>
   </div>
 </main>
 
